@@ -1,19 +1,44 @@
-<div class="container">
-  <div class="section-title">
-    <h2>{{ 'EXPERIENCES.TITLE' | translate }}</h2>
-  </div>
+<header class="page-header rise">
+  <h1>{{ 'EXPERIENCES.TITLE' | translate }}</h1>
+  <p>{{ 'EXPERIENCES.SUBTITLE' | translate }}</p>
+</header>
 
-  <div class="experience">
-    <div
-      class="experience-item"
-      *ngFor="let exp of experiences"
-      [attr.data-info]="exp.description | translate"
-    >
-      <h2>{{ exp.date | translate }}</h2>
-      <p>{{ exp.company | translate }}</p>
-      <ul>
-        <li *ngFor="let task of exp.tasks">{{ task | translate }}</li>
-      </ul>
-    </div>
-  </div>
-</div>
+<ol class="timeline">
+  @for (exp of experiences; track exp.key) {
+    <li class="rise" [style.animation-delay.ms]="$index * 80">
+      <p class="date">{{ exp.key + '.DATE' | translate }}</p>
+
+      <article class="card">
+        <h2>{{ exp.key + '.COMPANY' | translate }}</h2>
+        <p class="description">{{ exp.key + '.DESCRIPTION' | translate }}</p>
+        <ul class="tasks">
+          @for (task of exp.tasks; track task) {
+            <li>{{ task | translate }}</li>
+          }
+        </ul>
+        @if (exp.tags.length) {
+          <ul class="chips">
+            @for (tag of exp.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+        }
+      </article>
+    </li>
+  }
+</ol>
+
+<h2 class="section-title">{{ 'EDUCATION.TITLE' | translate }}</h2>
+
+<ol class="timeline">
+  @for (key of education; track key) {
+    <li>
+      <p class="date">{{ key + '.DATE' | translate }}</p>
+
+      <article class="card">
+        <h3>{{ key + '.SCHOOL' | translate }}</h3>
+        <p class="description">{{ key + '.DEGREE' | translate }}</p>
+      </article>
+    </li>
+  }
+</ol>

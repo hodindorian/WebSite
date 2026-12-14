@@ -1,23 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 import { PersoComponent } from './perso.component';
 
 describe('PersoComponent', () => {
-  let component: PersoComponent;
-  let fixture: ComponentFixture<PersoComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [PersoComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(PersoComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
   it('should create', () => {
-    expect(component).toBeTruthy();
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideTranslateService()] });
+    const fixture = TestBed.createComponent(PersoComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

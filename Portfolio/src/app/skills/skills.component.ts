@@ -1,42 +1,70 @@
-import {Component, OnInit} from '@angular/core';
-import {ThemeService} from '../service/theme.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface Skill {
+  /** Display name, or a translation key. */
   name: string;
   level: number;
 }
 
+interface Category {
+  titleKey: string;
+  skills: Skill[];
+  /** Skills without a level: names or translation keys. */
+  others?: string[];
+}
+
 @Component({
   selector: 'app-skills',
+  imports: [TranslatePipe],
   templateUrl: './skills.component.html',
-  styleUrls: ['./skills.component.scss'],
-  standalone: false
+  styleUrl: './skills.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SkillsComponent implements OnInit{
-  darkMode = false;
-  skills: Skill[] = [
-    { name: 'PHP Slim', level: 70 },
-    { name: 'Java', level: 40 },
-    { name: 'SpringBoot (Java)', level: 70 },
-    { name: 'Flutter', level: 65 },
-    { name: 'Dart', level: 70 },
-    { name: 'Socket IO (Javascript)', level: 60 },
-    { name: 'Networking (Reverse proxy, server management)', level: 70 },
-    { name: 'Apache Kafka', level: 65 },
-    { name: 'Angular', level: 60 },
-    { name: 'NodeJs', level: 50 },
-    { name: 'HTML', level: 55 },
-    { name: 'CSS', level: 40 },
-    { name: 'PHP', level: 60 },
-    { name: 'Git', level: 70 },
-    { name: 'Agile Method', level: 75 },
-
-
+export class SkillsComponent {
+  protected readonly categories: Category[] = [
+    {
+      titleKey: 'SKILLS.BACKEND',
+      skills: [
+        { name: 'SpringBoot (Java)', level: 70 },
+        { name: 'PHP Slim', level: 70 },
+        { name: 'Apache Kafka', level: 65 },
+        { name: 'PHP', level: 60 },
+        { name: 'Socket IO (Javascript)', level: 60 },
+        { name: 'NodeJs', level: 50 },
+        { name: 'Java', level: 40 },
+      ],
+      others: ['Python'],
+    },
+    {
+      titleKey: 'SKILLS.FRONTEND',
+      skills: [
+        { name: 'Dart', level: 70 },
+        { name: 'Flutter', level: 65 },
+        { name: 'Angular', level: 60 },
+        { name: 'HTML', level: 55 },
+        { name: 'CSS', level: 40 },
+      ],
+    },
+    {
+      titleKey: 'SKILLS.OPS',
+      skills: [
+        { name: 'SKILLS.NETWORKING', level: 70 },
+        { name: 'Git', level: 70 },
+      ],
+      others: [
+        'Microsoft Azure',
+        'Azure DevOps',
+        'Grafana',
+        'Splunk',
+        'Robot Framework',
+        'SKILLS.AI',
+      ],
+    },
+    {
+      titleKey: 'SKILLS.METHODS',
+      skills: [{ name: 'SKILLS.AGILE', level: 75 }],
+      others: ['Jira', 'SKILLS.PROJECT_MANAGEMENT'],
+    },
   ];
-
-  constructor(private themeService: ThemeService) {}
-
-  ngOnInit() {
-    this.themeService.darkMode$.subscribe(value => this.darkMode = value);
-  }
 }

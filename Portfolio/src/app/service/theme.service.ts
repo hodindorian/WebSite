@@ -1,26 +1,16 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private darkModeSubject = new BehaviorSubject<boolean>(
-    localStorage.getItem('darkMode') === 'true'
-  );
+  // index.html sets data-theme before Angular starts (saved choice, else system preference).
+  private readonly dark = signal(document.documentElement.dataset['theme'] === 'dark');
 
-  darkMode$ = this.darkModeSubject.asObservable();
+  readonly isDark = this.dark.asReadonly();
 
-  toggleTheme() {
-    const newValue = !this.darkModeSubject.value;
-    this.darkModeSubject.next(newValue);
-    localStorage.setItem('darkMode', String(newValue));
-  }
-
-  setDarkMode(value: boolean) {
-    this.darkModeSubject.next(value);
-    localStorage.setItem('darkMode', String(value));
-  }
-
-  getDarkMode(): boolean {
-    return this.darkModeSubject.value;
+  toggle() {
+    const dark = !this.dark();
+    this.dark.set(dark);
+    document.documentElement.dataset['theme'] = dark ? 'dark' : 'light';
+    localStorage.setItem('darkMode', String(dark));
   }
 }

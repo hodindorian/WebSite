@@ -1,16 +1,23 @@
-<div [class.dark-mode]="darkMode" class="interests">
-  <div class="section-title">
-    <h2>{{ 'PERSO.TITLE' | translate }}</h2>
-  </div>
+<header class="page-header rise">
+  <h1>{{ 'PERSO.TITLE' | translate }}</h1>
+  <p>{{ 'PERSO.SUBTITLE' | translate }}</p>
+</header>
 
-  <div class="row">
-      @for (activity of activities; track activity) {
-        <div class="activity">
-          <img [ngSrc]="'assets/img/perso/'+activity.alt.toLowerCase().replaceAll(' ','')+'.png'" width="450" height="300" [alt]="activity.alt" priority>
-          <h1>{{ activity.titleKey | translate }}</h1>
-          <p>{{ activity.descKey | translate }}</p>
-        </div>
-      }
-  </div>
+<div class="grid">
+  @for (activity of activities; track activity.key) {
+    <article class="card rise" [style.animation-delay.ms]="$index * 60">
+      <div class="photo">
+        <img
+          [ngSrc]="'assets/img/perso/' + activity.image + '.webp'"
+          fill
+          alt=""
+          [priority]="$index < 3"
+        />
+      </div>
+      <div class="body">
+        <h2>{{ activity.key + '.TITLE' | translate }}</h2>
+        <p>{{ activity.key + '.DESC' | translate }}</p>
+      </div>
+    </article>
+  }
 </div>
-

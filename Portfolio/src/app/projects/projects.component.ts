@@ -1,94 +1,90 @@
-import { Component } from '@angular/core';
-import { ThemeService } from '../service/theme.service';
+import { NgOptimizedImage } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+
+interface Picture {
+  src: string;
+  width: number;
+  height: number;
+}
 
 interface Project {
-  id: string;
-  titleKey: string;
-  image: string;
-  descriptionKey: string;
-  technologiesKey: string;
-  yearKey: string;
-  noteKey: string;
-  extraImages?: string[];
+  /** Prefix of the translation keys. */
+  key: string;
+  cover: string;
+  /** Logo on a light background: shown entirely instead of cropped. */
+  logo?: boolean;
+  images: Picture[];
   repoLink?: string;
 }
 
 @Component({
   selector: 'app-projects',
+  imports: [NgOptimizedImage, TranslatePipe],
   templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.scss'],
-  standalone: false
+  styleUrl: './projects.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent {
-  darkMode = false;
-  selectedProject: Project | null = null;
-
-  projects: Project[] = [
+  /** Most recent first. */
+  protected readonly projects: Project[] = [
     {
-      id: 'dafl',
-      titleKey: 'PROJECTS.DAFL.TITLE',
-      image: 'assets/img/dafl/dafl.png',
-      descriptionKey: 'PROJECTS.DAFL.DESCRIPTION',
-      technologiesKey: 'PROJECTS.DAFL.TECHNOLOGIES',
-      yearKey: 'PROJECTS.DAFL.YEAR',
-      noteKey: 'PROJECTS.DAFL.NOTE',
-      extraImages: [
-        'assets/img/dafl/dafl_exemple.png',
-        'assets/img/dafl/dafl_mcd.png'
-      ],
-      repoLink: ''
+      key: 'PROJECTS.IFTLZ',
+      cover: 'assets/img/iftlz/iftlz.png',
+      logo: true,
+      images: [{ src: 'assets/img/iftlz/usecase-iftlz.png', width: 954, height: 644 }],
+      repoLink: 'https://github.com/Projet-ZAPP1/IFTLZ_APP_MOBILE',
     },
     {
-      id: 'temoignages',
-      titleKey: 'PROJECTS.TEMOIGNAGES.TITLE',
-      image: 'assets/img/temoignage/temoignages.png',
-      descriptionKey: 'PROJECTS.TEMOIGNAGES.DESCRIPTION',
-      technologiesKey: 'PROJECTS.TEMOIGNAGES.TECHNOLOGIES',
-      yearKey: 'PROJECTS.TEMOIGNAGES.YEAR',
-      noteKey: 'PROJECTS.TEMOIGNAGES.NOTE',
-      extraImages: [
-        'assets/img/temoignage/temoignage_usecase.png',
+      key: 'PROJECTS.FANTOM',
+      cover: 'assets/img/fantomgames/fantomgames.png',
+      images: [
+        { src: 'assets/img/fantomgames/fantomgames_archi.png', width: 1119, height: 573 },
+        { src: 'assets/img/fantomgames/fantomgames_vues.png', width: 1119, height: 573 },
       ],
-      repoLink: ''
+      repoLink: 'https://github.com/hodindorian/FantomGames',
     },
     {
-      id: 'fantomgames',
-      titleKey: 'PROJECTS.FANTOM.TITLE',
-      image: 'assets/img/fantomgames/fantomgames.png',
-      descriptionKey: 'PROJECTS.FANTOM.DESCRIPTION',
-      technologiesKey: 'PROJECTS.FANTOM.TECHNOLOGIES',
-      yearKey: 'PROJECTS.FANTOM.YEAR',
-      noteKey: 'PROJECTS.FANTOM.NOTE',
-      extraImages: [
-        'assets/img/fantomgames/fantomgames_archi.png',
-        'assets/img/fantomgames/fantomgames_vues.png'
-      ],
-      repoLink: 'https://github.com/hodindorian/FantomGames'
+      key: 'PROJECTS.TEMOIGNAGES',
+      cover: 'assets/img/temoignage/temoignages.png',
+      images: [{ src: 'assets/img/temoignage/temoignage_usecase.png', width: 766, height: 581 }],
     },
     {
-      id: 'iftlz',
-      titleKey: 'IFTLZ',
-      image: 'assets/img/iftlz/iftlz.png',
-      descriptionKey: 'PROJECTS.IFTLZ.DESCRIPTION',
-      technologiesKey: 'PROJECTS.IFTLZ.TECHNOLOGIES',
-      yearKey: 'PROJECTS.IFTLZ.YEAR',
-      noteKey: 'PROJECTS.IFTLZ.NOTE',
-      extraImages: [
-        'assets/img/iftlz/usecase-iftlz.png',
+      key: 'PROJECTS.DAFL',
+      cover: 'assets/img/dafl/dafl.png',
+      images: [
+        { src: 'assets/img/dafl/dafl_exemple.png', width: 1126, height: 568 },
+        { src: 'assets/img/dafl/dafl_mcd.webp', width: 2200, height: 1362 },
       ],
-      repoLink: 'https://github.com/Projet-ZAPP1/IFTLZ_APP_MOBILE'
-    }
+    },
   ];
 
-  constructor(private themeService: ThemeService) {
-    this.themeService.darkMode$.subscribe(value => this.darkMode = value);
+  protected readonly index = signal<number | null>(null);
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  protected open(index: number) {
+    this.index.set(index);
+    this.dialog().nativeElement.showModal();
   }
 
-  openProject(project: Project) {
-    this.selectedProject = project;
+  protected close() {
+    this.dialog().nativeElement.close();
   }
 
-  closeProject() {
-    this.selectedProject = null;
+  protected step(offset: number) {
+    const count = this.projects.length;
+    this.index.update((i) => ((i ?? 0) + offset + count) % count);
+    this.dialog().nativeElement.scrollTop = 0;
+  }
+
+  /** A click whose target is the dialog itself landed on the backdrop. */
+  protected onDialogClick(event: MouseEvent) {
+    if (event.target === this.dialog().nativeElement) this.close();
   }
 }

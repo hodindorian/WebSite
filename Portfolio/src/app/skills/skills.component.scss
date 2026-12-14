@@ -1,105 +1,48 @@
-.skills {
-  .section-title {
-    text-align: center;
-    margin-bottom: 2rem;
+.columns {
+  columns: 2;
+  column-gap: 1rem;
+}
 
-    h2 {
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: #222;
-    }
+section {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  padding: 1.5rem 1.75rem;
+}
 
-    h2::after {
-      content: none !important;
-    }
-  }
+h2 { margin-bottom: 1rem; font-size: 1.15rem; }
+ul:not(.chips) { margin: 0; padding: 0; list-style: none; }
+ul:not(.chips) li + li { margin-top: 0.9rem; }
+h3 { margin: 1.25rem 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
 
-  p {
-    margin-bottom: 1.5rem;
-    color: #333;
-    font-size: 1.1rem;
-  }
+.label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  font-size: 0.93rem;
+}
 
-  .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
-  }
+.value { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .skill-card {
-    flex: 1 1 calc(33% - 1rem); // 3 compétences par ligne
-    min-width: 220px;
-    margin-bottom: 1.5rem;
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
 
-    .skill {
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.5rem;
-      color: #222;
-
-      i.val {
-        color: #0077b5; // couleur pourcentage
-      }
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      background: #ececec;
-      border-radius: 10px;
-      height: 20px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: #0077b5;
-      border-radius: 10px;
-      transition: width 1s ease-in-out;
-    }
-  }
-
-  /* -------------------- DARK MODE -------------------- */
-  &.dark-mode {
-    .section-title h2 {
-      color: #f5f5f5;
-    }
-
-    p {
-      color: #f5f5f5;
-    }
-
-    .skill-card {
-      .skill {
-        color: #f5f5f5;
-
-        i.val {
-          color: #66b2ff;
-        }
-      }
-
-      .progress-bar-wrap {
-        background: #333;
-      }
-
-      .progress-bar {
-        background: #66b2ff;
-      }
-    }
+  div {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    animation: grow 0.9s ease both;
   }
 }
 
-/* -------------------- RESPONSIVE -------------------- */
-/* 2 par ligne sur petit écran */
-@media (max-width: 992px) {
-  .skill-card {
-    flex: 1 1 calc(50% - 1rem);
-  }
+@keyframes grow {
+  from { width: 0; }
 }
 
-/* 1 par ligne sur très petit écran */
-@media (max-width: 576px) {
-  .skill-card {
-    flex: 1 1 100%;
-  }
+@media (max-width: 720px) {
+  .columns { columns: 1; }
 }

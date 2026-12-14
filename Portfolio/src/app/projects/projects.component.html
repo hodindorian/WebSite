@@ -1,42 +1,104 @@
-<div [class.dark-mode]="darkMode" class="container project-container">
-  <div class="section-title">
-    <h2>{{ 'PROJECTS.TITLE' | translate }}</h2>
-  </div>
+<header class="page-header rise">
+  <h1>{{ 'PROJECTS.TITLE' | translate }}</h1>
+  <p>{{ 'PROJECTS.SUBTITLE' | translate }}</p>
+</header>
 
-  <div class="projects-grid">
-    <div
-      class="project-card"
-      *ngFor="let project of projects; let last = last"
-      [class.full-width]="last"
-      (click)="openProject(project)"
-    >
-      <img [ngSrc]="project.image" [alt]="project.titleKey | translate" width="350" height="250" priority disableOptimizedSrcset >
-      <h3>{{ project.titleKey | translate }}</h3>
-    </div>
-  </div>
-
-  <!-- Popup Fullscreen -->
-  <div class="project-popup" *ngIf="selectedProject">
-    <div class="popup-content">
-      <button class="close-btn" (click)="closeProject()">×</button>
-      <h1>{{ selectedProject.titleKey | translate }}</h1>
-      <img [ngSrc]="selectedProject.image" [alt]="selectedProject.titleKey | translate" class="main-image" width="350" height="200" disableOptimizedSrcset priority>
-
-      <div class="project-details">
-        <p><strong>{{ 'PROJECTS.TECHNOLOGIES' | translate }}:</strong> {{ selectedProject.technologiesKey | translate }}</p>
-        <p><strong>{{ 'PROJECTS.YEAR' | translate }}:</strong> {{ selectedProject.yearKey | translate }}</p>
-        <p><strong>{{ 'PROJECTS.NOTE' | translate }}:</strong> {{ selectedProject.noteKey | translate }}</p>
+<div class="grid">
+  @for (project of projects; track project.key) {
+    <article class="card project rise" [style.animation-delay.ms]="$index * 70">
+      <div class="cover" [class.logo]="project.logo">
+        <img [ngSrc]="project.cover" fill alt="" priority />
       </div>
 
-      <div class="project-description">
-        <p>{{ selectedProject.descriptionKey | translate }}</p>
-        <ng-container *ngIf="selectedProject.extraImages">
-          <img *ngFor="let img of selectedProject.extraImages" [ngSrc]="img" width="800" height="600" disableOptimizedSrcset [alt]="selectedProject.titleKey">
-        </ng-container>
-        <p *ngIf="selectedProject.repoLink">
-          <strong><a [href]="selectedProject.repoLink" target="_blank">{{ 'PROJECTS.REPO' | translate }}</a></strong>
+      <div class="body">
+        <p class="meta">
+          <span>{{ project.key + '.YEAR' | translate }}</span>
+          <span>{{ project.key + '.NOTE' | translate }}</span>
         </p>
+        <h2>
+          <!-- The button is stretched over the whole card. -->
+          <button type="button" class="open" (click)="open($index)">
+            {{ project.key + '.TITLE' | translate }}
+          </button>
+        </h2>
+        <p class="summary">{{ project.key + '.SUMMARY' | translate }}</p>
+        <ul class="chips">
+          @for (tech of (project.key + '.TECHNOLOGIES' | translate).split(', '); track tech) {
+            <li>{{ tech }}</li>
+          }
+        </ul>
+        <p class="more" aria-hidden="true">{{ 'PROJECTS.DETAILS' | translate }} →</p>
       </div>
-    </div>
-  </div>
+    </article>
+  }
 </div>
+
+<dialog
+  #dialog
+  aria-labelledby="project-title"
+  (click)="onDialogClick($event)"
+  (close)="index.set(null)"
+  (keydown.arrowLeft)="step(-1)"
+  (keydown.arrowRight)="step(1)"
+>
+  @if (index() !== null) {
+    @let project = projects[index()!];
+    <div class="toolbar">
+      <button type="button" class="icon-btn" (click)="step(-1)" [attr.aria-label]="'COMMON.PREVIOUS' | translate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span>{{ index()! + 1 }} / {{ projects.length }}</span>
+      <button type="button" class="icon-btn" (click)="step(1)" [attr.aria-label]="'COMMON.NEXT' | translate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button type="button" class="icon-btn close" (click)="close()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div class="content">
+      <h2 id="project-title">{{ project.key + '.TITLE' | translate }}</h2>
+
+      <dl>
+        <div>
+          <dt>{{ 'PROJECTS.YEAR' | translate }}</dt>
+          <dd>{{ project.key + '.YEAR' | translate }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'PROJECTS.NOTE' | translate }}</dt>
+          <dd>{{ project.key + '.NOTE' | translate }}</dd>
+        </div>
+      </dl>
+
+      <ul class="chips" [attr.aria-label]="'PROJECTS.TECHNOLOGIES' | translate">
+        @for (tech of (project.key + '.TECHNOLOGIES' | translate).split(', '); track tech) {
+          <li>{{ tech }}</li>
+        }
+      </ul>
+
+      @if (project.repoLink) {
+        <a class="btn primary" [href]="project.repoLink" target="_blank" rel="noopener">
+          {{ 'PROJECTS.REPO' | translate }} ↗
+        </a>
+      }
+
+      <p class="description">{{ project.key + '.DESCRIPTION' | translate }}</p>
+
+      @for (image of project.images; track image.src) {
+        <a
+          class="shot"
+          [href]="image.src"
+          target="_blank"
+          [title]="'PROJECTS.ENLARGE' | translate"
+        >
+          <img
+            [ngSrc]="image.src"
+            [width]="image.width"
+            [height]="image.height"
+            [alt]="(project.key + '.TITLE' | translate) + ' (' + ($index + 1) + ')'"
+          />
+        </a>
+      }
+    </div>
+  }
+</dialog>

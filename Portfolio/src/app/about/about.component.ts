@@ -1,40 +1,61 @@
-import { Component, OnInit } from '@angular/core';
-import { ThemeService } from '../service/theme.service';
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+
+interface Stat {
+  value: number;
+  suffix: string;
+  labelKey: string;
+}
+
+/** Elapsed time, counting the current month as LinkedIn does. */
+function timeSince(start: Date, now = new Date()) {
+  const total =
+    (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth() + 1;
+  const months = total % 12;
+  const suffix = months === 0 ? '_YEARS_ONLY' : months === 1 ? '_ONE_MONTH' : '';
+  return { key: `ABOUT.TIME_IN_COMPANY${suffix}`, years: Math.floor(total / 12), months };
+}
 
 @Component({
   selector: 'app-about',
+  imports: [NgOptimizedImage, RouterLink, TranslatePipe],
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss'],
-  standalone: false
+  styleUrl: './about.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AboutComponent implements OnInit {
-  darkMode = false;
-  projectHours = 0;
-  languages = 0;
-  projects = 0;
-  linuxYears = 0;
+export class AboutComponent {
+  protected readonly stats: Stat[] = [
+    { value: 400, suffix: ' h', labelKey: 'ABOUT.COUNTER.PROJECT_HOURS' },
+    { value: 7, suffix: '+', labelKey: 'ABOUT.COUNTER.LANGUAGES' },
+    { value: 5, suffix: '', labelKey: 'ABOUT.COUNTER.STUDIES' },
+    { value: 5, suffix: '', labelKey: 'ABOUT.COUNTER.LINUX' },
+  ];
 
-  constructor(private themeService: ThemeService) {}
+  protected readonly timeInCompany = timeSince(new Date(2023, 8)); // September 2023
 
-  ngOnInit() {
-    this.themeService.darkMode$.subscribe(value => this.darkMode = value);
-    this.animateCounter('projectHours', 350);
-    this.animateCounter('languages', 5);
-    this.animateCounter('projects', 4);
-    this.animateCounter('linuxYears', 4);
+  /** Progress of the counters animation, from 0 to 1. */
+  protected readonly progress = signal(1);
+
+  constructor() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const duration = 900;
+    let start: number | undefined;
+    let frame = 0;
+    const tick = (now: number) => {
+      start ??= now;
+      const t = Math.min((now - start) / duration, 1);
+      this.progress.set(1 - (1 - t) ** 3);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    this.progress.set(0);
+    frame = requestAnimationFrame(tick);
+    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(frame));
   }
 
-  animateCounter(prop: 'projectHours' | 'languages' | 'projects' | 'linuxYears', end: number) {
-    let current = 0;
-    const step = Math.ceil(end / 100);
-    const interval = setInterval(() => {
-      current += step;
-      if (current >= end) {
-        this[prop] = end;
-        clearInterval(interval);
-      } else {
-        this[prop] = current;
-      }
-    }, 20);
+  protected display(value: number) {
+    return Math.round(value * this.progress());
   }
 }

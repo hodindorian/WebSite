@@ -1,54 +1,28 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-experience',
+  imports: [TranslatePipe],
   templateUrl: './experience.component.html',
-  styleUrls: ['./experience.component.scss'],
-  standalone: false
+  styleUrl: './experience.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
-  experiences = [
-    {
-      date: 'EXPERIENCES.EXP1.DATE',
-      company: 'EXPERIENCES.EXP1.COMPANY',
-      description: 'EXPERIENCES.EXP1.DESCRIPTION',
-      tasks: [
-        'EXPERIENCES.EXP1.TASKS.1',
-        'EXPERIENCES.EXP1.TASKS.2',
-        'EXPERIENCES.EXP1.TASKS.3'
-      ]
-    },
-    {
-      date: 'EXPERIENCES.EXP2.DATE',
-      company: 'EXPERIENCES.EXP2.COMPANY',
-      description: 'EXPERIENCES.EXP2.DESCRIPTION',
-      tasks: [
-        'EXPERIENCES.EXP2.TASKS.1',
-        'EXPERIENCES.EXP2.TASKS.2',
-        'EXPERIENCES.EXP2.TASKS.3'
-      ]
-    },
-    {
-      date: 'EXPERIENCES.EXP3.DATE',
-      company: 'EXPERIENCES.EXP3.COMPANY',
-      description: 'EXPERIENCES.EXP3.DESCRIPTION',
-      tasks: [
-        'EXPERIENCES.EXP3.TASKS.1',
-        'EXPERIENCES.EXP3.TASKS.2',
-        'EXPERIENCES.EXP3.TASKS.3',
-        'EXPERIENCES.EXP3.TASKS.4'
-      ]
-    },
-    {
-      date: 'EXPERIENCES.EXP4.DATE',
-      company: 'EXPERIENCES.EXP4.COMPANY',
-      description: 'EXPERIENCES.EXP4.DESCRIPTION',
-      tasks: [
-        'EXPERIENCES.EXP4.TASKS.1',
-        'EXPERIENCES.EXP4.TASKS.2',
-        'EXPERIENCES.EXP4.TASKS.3',
-        'EXPERIENCES.EXP4.TASKS.4'
-      ]
-    }
+  /** Ongoing first, then by end date, most recent first. */
+  protected readonly experiences = [
+    this.experience('EXP4', 4, ['Kafka', 'Angular', 'NodeJS', 'GitLab CI/CD']),
+    this.experience('EXP5', 3, ['Angular', 'Node.js', 'Azure', 'Azure DevOps']),
+    this.experience('EXP3', 4, ['Spring Boot', 'Kafka', 'Grafana', 'Docker']),
+    this.experience('EXP2', 3, ['Oracle SQL', 'Splunk']),
+    this.experience('EXP1', 3, []),
   ];
+
+  protected readonly education = ['EDUCATION.ISIMA', 'EDUCATION.IUT'];
+
+  private experience(id: string, taskCount: number, tags: string[]) {
+    const key = `EXPERIENCES.${id}`;
+    const tasks = Array.from({ length: taskCount }, (_, i) => `${key}.TASKS.${i + 1}`);
+    return { key, tasks, tags };
+  }
 }

@@ -8,35 +8,47 @@
   "ABOUT": {
     "TITLE": "À propos de moi",
     "SUBTITLE": "Développeur Junior en alternance",
-    "DESCRIPTION": "Actuellement en 2ème école d'ingénieur à ISIMA à Clermont-Ferrand, je suis en alternance chez CGI pour le client Michelin.",
+    "DESCRIPTION": "Actuellement en 3ème et dernière année d'école d'ingénieur à l'ISIMA à Clermont-Ferrand, je suis en alternance chez CGI pour le client Michelin.",
     "BIRTHDATE": "Date de naissance",
     "CITY": "Ville",
     "WORK": "Expérience d'entreprise",
-    "TIME_IN_COMPANY": "2 ans et 3 mois",
+    "TIME_IN_COMPANY": "{{years}} ans et {{months}} mois",
     "DEGREE": "Dernier diplôme obtenu",
     "EMAIL": "Mail",
     "REPO": "Repo",
-    "MORE": "Adepte de réseau et de développement, je suis curieux de découvrir de nouvelles façon de programmer ainsi que de nouvelles technologies. J'ai réalisé plusieurs projets en Flutter, et de nombreuses API en PHP Slim ainsi qu'en Java SpringBoot. Je réalise un microservice en Spring Boot et une application full stack Angular/NodeJs dans le cadre de mon alternance, ce qui me permet de développer mes capacités en Java, en NodeJs ainsi qu'en Angular.",
+    "MORE": "Adepte de réseau et de développement, je suis curieux de découvrir de nouvelles façons de programmer ainsi que de nouvelles technologies. J'ai réalisé plusieurs projets en Flutter, et de nombreuses API en PHP Slim ainsi qu'en Java SpringBoot. Je réalise un microservice en Spring Boot et une application full stack Angular/NodeJs dans le cadre de mon alternance, ce qui me permet de développer mes capacités en Java, en NodeJs ainsi qu'en Angular.",
     "COUNTER": {
-      "PROJECT_HOURS": "Heures de projets écoles réalisées :",
-      "HOURS": "heures",
-      "LANGUAGES": "Plus de",
-      "LANGUAGES_KNOW": "langages connus et maitrisés",
-      "PROJECTS": "Année d'études : ",
-      "PROJECTS_MADE": "ans",
-      "LINUX": "Utilisation de Linux depuis",
-      "YEARS": "années"
-    }
+      "PROJECT_HOURS": "de projets à l'école",
+      "LANGUAGES": "langages connus et maîtrisés",
+      "LINUX": "années d'utilisation de Linux",
+      "STUDIES": "années d'études supérieures validées"
+    },
+    "HELLO": "Bonjour, je suis",
+    "SEE_PROJECTS": "Voir mes projets",
+    "CONTACT": "Me contacter",
+    "PROFILE": "Mon profil",
+    "INFOS": "En bref",
+    "TIME_IN_COMPANY_ONE_MONTH": "{{years}} ans et {{months}} mois",
+    "TIME_IN_COMPANY_YEARS_ONLY": "{{years}} ans"
   },
   "SKILLS": {
     "TITLE": "Compétences",
-    "DESCRIPTION": "Voici mes différentes compétences ainsi que leur niveau de maîtrise :"
+    "DESCRIPTION": "Voici mes différentes compétences ainsi que leur niveau de maîtrise :",
+    "BACKEND": "Back-end",
+    "FRONTEND": "Front-end & mobile",
+    "OPS": "Réseau, cloud & outils",
+    "METHODS": "Méthodes",
+    "NETWORKING": "Réseau (reverse proxy, administration serveur)",
+    "AGILE": "Méthode Agile",
+    "ALSO": "Également utilisés",
+    "AI": "Intelligence artificielle",
+    "PROJECT_MANAGEMENT": "Gestion de projet"
   },
   "PERSO": {
     "TITLE": "Intérêt personnel",
     "PIANO": {
       "TITLE": "Piano",
-      "DESC": "Ma grand-mère m'as appris le piano quand j'était en primaire, et j'ai repris en autodidacte depuis 5 ans."
+      "DESC": "Ma grand-mère m'a appris le piano quand j'étais en primaire, et j'ai repris en autodidacte depuis 5 ans."
     },
     "CHANT": {
       "TITLE": "Chant",
@@ -44,11 +56,11 @@
     },
     "BOXE": {
       "TITLE": "Boxe",
-      "DESC": "Un coach à ma salle de sport m'as initié à la boxe thaï et anglaise avec un sac de frappe, et j'ai donc continué en m'inscrivant à un club de boxe anglaise depuis début 2025."
+      "DESC": "Un coach à ma salle de sport m'a initié à la boxe thaï et anglaise avec un sac de frappe, et j'ai donc continué en m'inscrivant à un club de boxe anglaise depuis début 2025."
     },
     "MUSCU": {
       "TITLE": "Musculation",
-      "DESC": "J'était inscrit à la salle de sport pendant 3 ans, et maintenant je continue en faisant du Street Workout."
+      "DESC": "J'étais inscrit à la salle de sport pendant 3 ans, et maintenant je continue en faisant du Street Workout."
     },
     "COURSE": {
       "TITLE": "Course à pied",
@@ -56,53 +68,58 @@
     },
     "CINEMA": {
       "TITLE": "Cinéma",
-      "DESC": "Cinéphile grâce à ma soeur et mes parents, je continue d'aller régulierement au cinéma et de faire découvrir mes films et séries preferées à mon entourage."
-    }
+      "DESC": "Cinéphile grâce à ma sœur et mes parents, je continue d'aller régulièrement au cinéma et de faire découvrir mes films et séries préférées à mon entourage."
+    },
+    "SUBTITLE": "Ce qui m'occupe en dehors du code."
   },
   "PROJECTS": {
     "TITLE": "Mes projets",
     "TECHNOLOGIES": "Technologies utilisées",
     "YEAR": "Année de réalisation",
     "NOTE": "Note finale",
-    "REPO": "Lien du répo",
-
+    "REPO": "Voir le code",
     "DAFL": {
       "TITLE": "DAFL Music",
-      "DESCRIPTION": "DAFL Music est un projet que j'ai réalisé à l'aide de 3 de mes camarades dans le cadre de notre BUT Informatique de deuxième année.\n\nLe concept du projet s'inspire de Tinder et de Spotify. Par exemple, vous avez installé l'application mobile DAFL Music et vous croisez quelqu'un qui a aussi l'application, par conséquent cela va afficher la musique qu'écoutait l'utilisateur que vous avez croisé sur votre téléphone. Cela permet de découvrir de nouvelles musiques et de nouveaux artistes.\n\nUne fois que vous avez aimé le son de la personne que vous avez croisé, si cette personne a aussi aimé le son que vous avez écouté quand vous vous êtes croisés vous allez pouvoir discuter ensemble, afin de faire de nouvelles découvertes de sons et d'artistes.\n\nCe projet était un vrai challenge technique, car nous avons utilisé une technologie que nous ne connaissions pas, Flutter, et nous devions réaliser différents serveurs comme le serveur de messagerie. Nous avons plutôt bien réussi le projet, mais nous n'avons pas eu le temps de le finir malheureusement.\n\nVoici ci-dessous quelques images de notre projet, ainsi que le lien du répo :",
+      "DESCRIPTION": "DAFL Music est un projet que j'ai réalisé à l'aide de 3 de mes camarades dans le cadre de notre BUT Informatique de deuxième année.\n\nLe concept du projet s'inspire de Tinder et de Spotify. Par exemple, vous avez installé l'application mobile DAFL Music et vous croisez quelqu'un qui a aussi l'application, par conséquent cela va afficher la musique qu'écoutait l'utilisateur que vous avez croisé sur votre téléphone. Cela permet de découvrir de nouvelles musiques et de nouveaux artistes.\n\nUne fois que vous avez aimé le son de la personne que vous avez croisé, si cette personne a aussi aimé le son que vous avez écouté quand vous vous êtes croisés vous allez pouvoir discuter ensemble, afin de faire de nouvelles découvertes de sons et d'artistes.\n\nCe projet était un vrai challenge technique, car nous avons utilisé une technologie que nous ne connaissions pas, Flutter, et nous devions réaliser différents serveurs comme le serveur de messagerie. Nous avons plutôt bien réussi le projet, mais nous n'avons pas eu le temps de le finir malheureusement.\n\nVoici ci-dessous quelques images de notre projet :",
       "TECHNOLOGIES": "Flutter, PHP Slim, SQL",
       "YEAR": "2022-2023",
-      "NOTE": "13.5/20"
+      "NOTE": "13.5/20",
+      "SUMMARY": "Application mobile pour découvrir la musique des personnes que l'on croise."
     },
-
     "FANTOM": {
       "TITLE": "Fantom Games",
       "DESCRIPTION": "Fantom Games a été réalisé dans le cadre de ma troisième année de BUT Informatique. Nous avons réalisé en équipe de 4 un site web avec des mini-jeux permettant de gagner des crypto-actifs tout en s'amusant.\n\nVous souhaitez faire des petits mini-jeux avec vos amis et gagner de l'argent en même temps? Fantom Games est le site qu'il vous faut! Le contexte de ce projet était de faire un site web assez simple, avec des mini-jeux et chaque victoire à un mini-jeu permettait de gagner des Fantom Coin, un crypto-actif développé spécialement pour le projet.\n\nLe site propose un morpion et une bataille navale fonctionnelle. Voici le lien du serveur (encore en développement, des bugs peuvent arriver) : https://www.fantomgames.eu\n\nCe projet a été très compliqué, de par son aspect technique car réaliser un crypto-actif était très complexe. Nous avons quand même bien réussi ces différentes tâches, mais déployer un crypto-actif revenait à trop cher, nous n'avons donc pas d'argent derrière le site mais il marche tout de même.\n\nVoici ci-dessous quelques images de notre projet, ainsi que le lien du répo :",
       "TECHNOLOGIES": "Flutter, Dart, Socket IO (Javascript), PHP Slim, Docker, Reverse Proxy, Cryptomonnaie",
       "YEAR": "2023-2024",
-      "NOTE": "15.5/20"
+      "NOTE": "15.5/20",
+      "SUMMARY": "Site de mini-jeux en ligne permettant de gagner un crypto-actif."
     },
-
     "TEMOIGNAGES": {
       "TITLE": "Témoignages",
-      "DESCRIPTION": "Dernier projet de 2ème année, Témoignage est un projet qui a pour but de récupérer des témoignages d'étudiants et de profs et de les afficher en ligne.\n\nLe sujet était donné par notre département, et il permettait de mettre en avant les vrais témoignages des gens qui ont suivi la formation, afin de guider au mieux les personnes souhaitant rejoindre cette formation.\n\nPar exemple, on interrogeait différents élèves et profs, et on filmait ensuite avec eux une petite vidéo de 5 minutes ou on pose quelques questions pour en savoir plus.\n\nCe projet était assez simple sur papier, mais nous avons eu pas mal de difficulté comme par exemple le déploiement du site. Nous avons aussi eu des problèmes de charge de travail au sein du groupe, ce qui a empêché de rendre un site parfait et fonctionnel.\n\nVoici ci-dessous quelques images de notre projet, ainsi que le lien du répo :",
+      "DESCRIPTION": "Dernier projet de 2ème année, Témoignage est un projet qui a pour but de récupérer des témoignages d'étudiants et de profs et de les afficher en ligne.\n\nLe sujet était donné par notre département, et il permettait de mettre en avant les vrais témoignages des gens qui ont suivi la formation, afin de guider au mieux les personnes souhaitant rejoindre cette formation.\n\nPar exemple, on interrogeait différents élèves et profs, et on filmait ensuite avec eux une petite vidéo de 5 minutes ou on pose quelques questions pour en savoir plus.\n\nCe projet était assez simple sur papier, mais nous avons eu pas mal de difficultés comme par exemple le déploiement du site. Nous avons aussi eu des problèmes de charge de travail au sein du groupe, ce qui a empêché de rendre un site parfait et fonctionnel.\n\nVoici ci-dessous quelques images de notre projet :",
       "TECHNOLOGIES": "HTML, CSS, PHP, PHP Slim, SQL",
       "YEAR": "2023",
-      "NOTE": "12/20"
+      "NOTE": "12/20",
+      "SUMMARY": "Site présentant les témoignages d'étudiants et de professeurs sur la formation."
     },
     "IFTLZ": {
       "TITLE": "IFTLZ",
-      "DESCRIPTION": "IFTLZ est un projet qui vise à reconnaître des sons en utilisant un traitement du signal (transformée de Fourier) pendant la première année d'école d'ingénieur à Isima. Le sujet était donné par nos profs au début de l'année, et nous a permis d'intégrer de bonnes notions de mathématiques dans un projet informatique.\n\nLe projet était divisé en deux parties, la première pour  le projet et une deuxième pour développer la solution. Notre projet s'est bien déroulé, la répartition du travail a été bien faite et nous avons pu rendre une application fonctionnelle, qui utilisait l'API de Spotify afin de pouvoir récupérer les informations sur les musiques que notre application . Le projet nous  permis de largement valider l'année, et aussi de gagner de nombreuses compétences en modélisation et en organisation de projet.",
+      "DESCRIPTION": "IFTLZ est un projet qui vise à reconnaître des sons en utilisant un traitement du signal (transformée de Fourier) pendant la première année d'école d'ingénieur à Isima. Le sujet était donné par nos profs au début de l'année, et nous a permis d'intégrer de bonnes notions de mathématiques dans un projet informatique.\n\nLe projet était divisé en deux parties, la première pour concevoir le projet et une deuxième pour développer la solution. Notre projet s'est bien déroulé, la répartition du travail a été bien faite et nous avons pu rendre une application fonctionnelle, qui utilisait l'API de Spotify afin de pouvoir récupérer les informations sur les musiques que notre application analysait. Le projet nous a permis de largement valider l'année, et aussi de gagner de nombreuses compétences en modélisation et en organisation de projet.",
       "TECHNOLOGIES": "Flutter, Dart, PHP Slim, Reverse Proxy, Python, API Spotify",
       "YEAR": "2024-2025",
-      "NOTE": "UE Validée"
-    }
+      "NOTE": "UE Validée",
+      "SUMMARY": "Reconnaissance de sons par traitement du signal (transformée de Fourier)."
+    },
+    "SUBTITLE": "Cliquez sur un projet pour découvrir son histoire, ses schémas et son code.",
+    "DETAILS": "Voir le projet",
+    "ENLARGE": "Ouvrir en grand"
   },
   "EXPERIENCES": {
     "TITLE": "Expériences",
     "EXP1": {
       "DATE": "Juillet 2022",
       "COMPANY": "Conseiller clientèle chez Sarl Top Modèle, Lozanne, 69380",
-      "DESCRIPTION": "Mon premier travail d'été, j'ai pu découvrir le monde de l'entreprise...",
+      "DESCRIPTION": "Mon premier travail d'été : j'ai découvert le monde de l'entreprise et développé mon sens de la communication et de la vente au sein d'une petite équipe.",
       "TASKS": {
         "1": "Vente, caisse",
         "2": "Travail dans une équipe",
@@ -112,7 +129,7 @@
     "EXP2": {
       "DATE": "10 Avril - 16 Juin 2023",
       "COMPANY": "Stage chez CGI pour Michelin",
-      "DESCRIPTION": "Premier stage dans le cadre de mon BUT...",
+      "DESCRIPTION": "Premier stage dans le cadre de mon BUT, où j'ai acquis de l'expérience en scripts de base de données, en monitoring et en travail d'équipe dans un contexte industriel.",
       "TASKS": {
         "1": "Développement d'une application de gestion de flux monitoring",
         "2": "Écriture de nombreux scripts SQL avec Oracle",
@@ -122,7 +139,7 @@
     "EXP3": {
       "DATE": "Septembre 2023 - Août 2024",
       "COMPANY": "Alternance chez CGI pour Michelin",
-      "DESCRIPTION": "Après mon stage, CGI m'a proposé une alternance...",
+      "DESCRIPTION": "Après mon stage, CGI m'a proposé une alternance, qui m'a permis de travailler sur de vrais projets clients et de renforcer mes compétences techniques.",
       "TASKS": {
         "1": "Développement de services pour tests Kafka",
         "2": "Création de Dashboard Grafana",
@@ -131,15 +148,50 @@
       }
     },
     "EXP4": {
-      "DATE": "Septembre 2024 - Août 2025",
+      "DATE": "Septembre 2024 - Aujourd'hui",
       "COMPANY": "Alternance chez CGI pour Michelin",
-      "DESCRIPTION": "Après ma première année d'alternance à CGI, j'ai continué dans le même cadre pour accompagner ma première année d'école d'ingénieur à ISIMA",
+      "DESCRIPTION": "Après ma première année d'alternance à CGI, j'ai continué dans le même cadre pour accompagner mes études d'ingénieur à l'ISIMA.",
       "TASKS": {
         "1": "Développement de services pour tests Kafka",
-        "2": "Développement d'un service pour optimiser les Mise en Indus et Mise en Productions",
-        "3": "Création d'un service en Angular et NodeJS'",
+        "2": "Développement d'un service pour optimiser les mises en indus et les mises en production",
+        "3": "Création d'un service en Angular et NodeJS",
         "4": "Configuration de CI/CD Gitlab pour mon équipe"
       }
+    },
+    "SUBTITLE": "Mes expériences en entreprise et ma formation, du plus récent au plus ancien.",
+    "EXP5": {
+      "DATE": "Juin - Août 2026",
+      "COMPANY": "Développeur applications, stage chez CGI Suisse, Genève",
+      "DESCRIPTION": "Projet indépendant mené en équipe de trois stagiaires pour CGI Suisse.",
+      "TASKS": {
+        "1": "Développement d'une application web de gestion des congés",
+        "2": "Conception de tableaux de bord pour le suivi et l'analyse des données financières",
+        "3": "Mise en place en autonomie d'un système de tickets pour répartir et suivre les tâches"
+      }
+    }
+  },
+  "COMMON": {
+    "SKIP": "Aller au contenu",
+    "MENU": "Menu",
+    "LANGUAGE": "Langue",
+    "LIGHT": "Passer en thème clair",
+    "DARK": "Passer en thème sombre",
+    "PREVIOUS": "Précédent",
+    "NEXT": "Suivant",
+    "CLOSE": "Fermer",
+    "PAGINATION": "Sections précédente et suivante"
+  },
+  "EDUCATION": {
+    "TITLE": "Formation",
+    "ISIMA": {
+      "DATE": "Septembre 2024 - Août 2027",
+      "SCHOOL": "ISIMA, Clermont Auvergne INP",
+      "DEGREE": "Diplôme d'ingénieur en informatique"
+    },
+    "IUT": {
+      "DATE": "2021 - 2024",
+      "SCHOOL": "IUT Clermont Auvergne",
+      "DEGREE": "BUT Informatique"
     }
   }
 }

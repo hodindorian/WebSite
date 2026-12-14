@@ -1,11 +1,101 @@
-<!DOCTYPE html>
-<html lang="fr">
+<button type="button" class="skip-link" (click)="skipToContent(main)">
+  {{ 'COMMON.SKIP' | translate }}
+</button>
 
-<head>
-  <meta charset="utf-8">
-  <title>Portefolio</title>
-</head>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/about" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">DH</span>
+      <span class="brand-name">Dorian Hodin</span>
+    </a>
 
-<router-outlet></router-outlet>
+    <nav id="main-nav" class="nav" [class.open]="menuOpen()">
+      @for (section of sections; track section.path) {
+        <a
+          [routerLink]="section.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          >{{ section.labelKey | translate }}</a
+        >
+      }
+    </nav>
 
-</html>
+    <div class="actions">
+      <div class="lang" role="group" [attr.aria-label]="'COMMON.LANGUAGE' | translate">
+        <button type="button" [attr.aria-pressed]="language.lang() === 'fr'" (click)="language.use('fr')">
+          FR
+        </button>
+        <button type="button" [attr.aria-pressed]="language.lang() === 'en'" (click)="language.use('en')">
+          EN
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="(theme.isDark() ? 'COMMON.LIGHT' : 'COMMON.DARK') | translate"
+        [title]="(theme.isDark() ? 'COMMON.LIGHT' : 'COMMON.DARK') | translate"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (theme.isDark()) {
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          } @else {
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+          }
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        (click)="toggleMenu()"
+        aria-controls="main-nav"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="'COMMON.MENU' | translate"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="menuOpen() ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main" tabindex="-1" #main>
+  <router-outlet />
+
+  <nav class="pager" [attr.aria-label]="'COMMON.PAGINATION' | translate">
+    @if (previous(); as section) {
+      <a class="pager-link" [routerLink]="'/' + section.path">
+        <small>← {{ 'COMMON.PREVIOUS' | translate }}</small>
+        <span>{{ section.labelKey | translate }}</span>
+      </a>
+    }
+    @if (next(); as section) {
+      <a class="pager-link next" [routerLink]="'/' + section.path">
+        <small>{{ 'COMMON.NEXT' | translate }} →</small>
+        <span>{{ section.labelKey | translate }}</span>
+      </a>
+    }
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="mailto:dorian.hodin@etu.uca.fr">{{ 'ABOUT.EMAIL' | translate }}</a>
+    <a href="https://github.com/hodindorian" target="_blank" rel="noopener">GitHub</a>
+    <a
+      class="linkedin"
+      href="https://www.linkedin.com/in/dorian-hodin-45881a252/"
+      target="_blank"
+      rel="noopener"
+    >
+      <img ngSrc="assets/img/logo-linkedin.webp" alt="" width="20" height="20" />
+      LinkedIn
+    </a>
+  </div>
+  <p>© {{ year }} Dorian Hodin</p>
+</footer>

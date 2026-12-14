@@ -1,23 +1,14 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app.component';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { AppComponent } from './app.component';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(App);
+describe('AppComponent', () => {
+  it('should render the brand', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideTranslateService()] });
+    const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Portfolio');
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.brand-name')?.textContent).toContain('Dorian Hodin');
   });
 });
